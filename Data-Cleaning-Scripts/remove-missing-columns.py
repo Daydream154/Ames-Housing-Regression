@@ -24,3 +24,5 @@ true_missing_perc = true_missing_perc[true_missing_perc > 0].sort_values(ascendi
 
 columns_to_drop = true_missing_perc[true_missing_perc > 10].index  #removing variables with more than 10% true missing values
 ames = ames.drop(columns=columns_to_drop)
+ames.to_csv(r'C:\Users\Tahmid\Ames-Housing-Regression\Ames-Data\AmesHousingCleaned.csv', 
+            index=False)
