@@ -2,9 +2,9 @@
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-RAW_DATA = ROOT / "data" / "AmesHousingOriginal.csv"
-EXPLORE_DATA = ROOT / "data" / "ames_single_family.csv"
-MODEL_DATA = ROOT / "data" / "ames_model.csv"
+RAW_DATA = ROOT / "Ames-Data" / "AmesHousingOriginal.csv"
+EXPLORE_DATA = ROOT / "Ames-Data" / "ames_single_family.csv"
+MODEL_DATA = ROOT / "Ames-Data" / "ames_model.csv"
 FIGURES = ROOT / "outputs" / "figures"
 PREDICTIONS = ROOT / "outputs" / "predictions.csv"
 

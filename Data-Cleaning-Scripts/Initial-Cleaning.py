@@ -1,6 +1,6 @@
 """Building the exploration dataset from the original Ames data."""
 from config import EXPLORE_DATA
-from utils import encode_scores, load_single_family
+from utils import load_single_family
 
 def missing_percentages(df):
     """
