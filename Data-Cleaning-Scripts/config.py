@@ -5,7 +5,7 @@ ROOT = Path(__file__).resolve().parents[1]
 RAW_DATA = ROOT / "Ames-Data" / "AmesHousingOriginal.csv"
 EXPLORE_DATA = ROOT / "Ames-Data" / "ames_single_family.csv"
 MODEL_DATA = ROOT / "Ames-Data" / "ames_model.csv"
-FIGURES = ROOT / "outputs" / "figures"
+FIGURES = ROOT / "Exploratory-Graphs"
 PREDICTIONS = ROOT / "outputs" / "predictions.csv"
 
 TARGET = "SalePrice"
