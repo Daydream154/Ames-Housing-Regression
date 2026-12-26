@@ -67,8 +67,8 @@ def plot_boxplot(df, column, color="lightblue"):
     with sns.axes_style("darkgrid"):  # gray background, white lines
         fig, ax = plt.subplots(figsize=(10, 8))
     sns.boxplot(x=df[column], color=color)
-    ax.xaxis.set_major_locator(MultipleLocator(100_000))
-    ax.xaxis.set_major_formatter(DOLLARS)
+    plt.gca().xaxis.set_major_locator(MultipleLocator(100_000))
+    plt.gca().xaxis.set_major_formatter(DOLLARS)
     plt.title(f"Ames Housing {column} Box Plot")
     plt.xlabel(column)
     save(f"{column}_boxplot.png")
@@ -91,8 +91,9 @@ def plot_scatterplot(df, x_column, y_column, color="turquoise"):
         plt.title(f"{x_column} vs. {y_column}")
         plt.xlabel(x_column)
         plt.ylabel(y_column)
-        plt.xlim(0, 6000)
-        plt.ylim(0, 800_000)
+        plt.xlim(0, 6300)
+        plt.gca().xaxis.set_major_locator(MultipleLocator(500))
+        plt.ylim(0, 830_000)
         save(f"{x_column}_vs_{y_column}.png")
 
 
