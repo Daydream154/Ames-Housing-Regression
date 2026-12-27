@@ -1,3 +1,6 @@
+library(reshape2)
+library(ggplot2)
+
 corr <- cor(AMES_FINAL) #creating correlation of every variable
 melted <- melt(corr) #using reshape2 package to "melt" correlations into something more readable for ggplot
 ggp <- ggplot(data=melted, aes(x= Var1, y= Var2, fill=value)) #creating initial ggplot info
