@@ -1,3 +1,4 @@
+"Building Exploratory Analysis Scripts for Ames Housing Dataset"
 import sys
 from pathlib import Path
 
