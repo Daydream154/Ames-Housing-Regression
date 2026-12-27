@@ -11,6 +11,7 @@ sys.path.insert(
 )
 
 from config import EXPLORE_DATA, FIGURES, TARGET
+from utils import QUALITY_SCORES
 
 DOLLARS = StrMethodFormatter("${x:,.0f}")
 
@@ -27,14 +28,16 @@ HEATMAP_COLUMNS = [
     "Garage_Area", "Garage_Qual", "Garage_Cond", "Mo_Sold", "Yr_Sold",
     "SalePrice", ]
 
-def save(name):
+def save(name, transparent=False):
     """
     Save the current figure to the figures folder
     """
     
     plt.tight_layout()
-    plt.savefig(FIGURES / name, dpi=300)
+    output_path = FIGURES / name
+    plt.savefig(output_path, dpi=300, transparent=transparent)
     plt.close()
+    print(f"Saved plot to {output_path}")
 
 def plot_histogram(df, column, binwidth=None, color="lightblue"):
     """
@@ -96,6 +99,30 @@ def plot_scatterplot(df, x_column, y_column, color="turquoise"):
         plt.ylim(0, 830_000)
         save(f"{x_column}_vs_{y_column}.png")
 
+def plot_correlation_heatmap(df):
+    """
+    Create a correlation heatmap for the specified columns in the DataFrame
+    Parameters:
+    df (pd.DataFrame): The input DataFrame
+    """
+
+    for col in RATING_COLUMNS:
+        df[col] = df[col].map(QUALITY_SCORES).fillna(0)
+
+    
+    matrix_size = len(HEATMAP_COLUMNS)
+    annotation_fontsize = max(6, 10 - (matrix_size - 10) * 0.33)
+    plt.figure(figsize=(12, 10))
+    sns.heatmap(df[HEATMAP_COLUMNS].corr(), annot=True, fmt=".2f", center=0,
+        square=True, linewidths=0.15, linecolor="white",
+        cmap=sns.blend_palette(["black", "orange", "red"],
+        as_cmap=True), annot_kws={"color": "black", "fontsize": annotation_fontsize},
+        cbar_kws={"shrink": 0.2, "aspect": 20})
+    plt.gca().invert_yaxis()
+    plt.gca().tick_params(axis="both", labelsize=9, length=0, colors="#444444")
+    plt.xticks(rotation=45, ha="right")
+    plt.title("Ames Correlation Heat Map")
+    save("correlation_heatmap.png")
 
 def main():
     FIGURES.mkdir(parents=True, exist_ok=True)
@@ -104,6 +131,7 @@ def main():
     plot_histogram(df, "SalePrice", binwidth=20_000, color="lightblue")
     plot_boxplot(df, "SalePrice", color="lightblue")
     plot_scatterplot(df, "Gr_Liv_Area", "SalePrice", color="teal")
+    plot_correlation_heatmap(df)
 
 if __name__ == "__main__":
     main()
